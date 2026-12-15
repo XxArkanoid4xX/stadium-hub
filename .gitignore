@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+.checks/
+.env
+.env.*
+playwright-report/
+test-results/
+*.log
