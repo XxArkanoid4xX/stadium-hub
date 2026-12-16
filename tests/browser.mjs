@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium, devices } from 'playwright';
 import { stadiums } from '../src/data/stadiums.ts';
+import { locations } from '../src/data/catalog.ts';
 
 const target = process.env.HUB_URL || 'http://127.0.0.1:4187/';
 const evidence = process.env.HUB_EVIDENCE;
@@ -59,6 +60,9 @@ try {
   await search.fill('bascunan');
   assert.equal(await page.locator('.stadium-card').count(), 1);
   await cards.getByText('Antofagasta · AFTA', { exact: true }).waitFor();
+  await search.fill('colo colo');
+  assert.equal(await page.locator('.stadium-card').count(), 1);
+  await cards.getByRole('heading', { name: 'Estadio Monumental', exact: true }).waitFor();
   await search.fill('no existe');
   await cards.getByRole('heading', { name: 'No hay estadios que coincidan' }).waitFor();
   await page.getByRole('button', { name: 'Restablecer filtros' }).click();
@@ -75,10 +79,12 @@ try {
   const atlas = page.locator('#mapa');
   const marker = name => atlas.getByRole('group', { name: 'Marcadores de ciudades en Chile' }).getByRole('button', { name, exact: true });
   assert.equal(await atlas.locator('.map-pin').count(), new Set(stadiums.map(stadium => stadium.city)).size);
-  for (const [city, title] of [['Arica', 'Estadio Carlos Dittborn'], ['Iquique', 'Tierra de Campeones'], ['Calama', 'Zorros del Desierto'], ['Antofagasta', 'Calvo y Bascuñán'], ['Santiago', 'Estadio Nacional']]) {
-    await marker(city).click();
-    assert.equal(await marker(city).getAttribute('aria-pressed'), 'true');
-    await atlas.getByRole('heading', { name: title }).waitFor();
+  for (const { name, venues } of locations(stadiums)) {
+    const stadium = venues.find(venue => venue.featured) ?? venues[0];
+    await marker(name).click();
+    assert.equal(await marker(name).getAttribute('aria-pressed'), 'true');
+    await atlas.getByRole('heading', { name: stadium.name, exact: true }).waitFor();
+    assert.equal(await atlas.getByRole('link', { name: 'Explorar estadio · ' + stadium.name }).getAttribute('href'), stadium.productionUrl);
     await atlas.getByRole('img').evaluate(image => image.decode());
   }
   await atlas.getByRole('button', { name: 'Estadio Monumental', exact: true }).press('Enter');
@@ -98,7 +104,12 @@ try {
   assert.equal(await mobile.getByRole('button', { name: 'Abrir menú' }).getAttribute('aria-expanded'), 'false');
   await mobile.locator('#mapa').getByRole('button', { name: 'Arica', exact: true }).tap();
   await mobile.locator('#mapa').getByRole('heading', { name: 'Estadio Carlos Dittborn' }).waitFor();
-  await mobile.getByLabel('Ciudad', { exact: true }).selectOption('Calama');
+  const map = mobile.locator('#mapa');
+  for (const [city, stadium] of [['Coquimbo', 'Francisco Sánchez Rumoroso'], ['La Serena', 'Estadio La Portada'], ['Coquimbo', 'Francisco Sánchez Rumoroso']]) {
+    await map.getByRole('button', { name: city, exact: true }).tap();
+    await map.getByRole('heading', { name: stadium, exact: true }).waitFor();
+  }
+  await mobile.getByLabel('Ciudad', { exact: true }).selectOption('Copiapó');
   assert.equal(await mobile.locator('.stadium-card').count(), 1);
   await mobile.getByRole('button', { name: 'Mostrar todos' }).tap();
   for (const image of await mobile.locator('.card-image img').all()) {

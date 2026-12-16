@@ -14,13 +14,16 @@ function normalize(value: string) {
 }
 
 export function filterStadiums(entries: readonly Stadium[], filters: Filters) {
-  const terms = normalize(filters.query).split(' ').filter(Boolean);
+  const terms = new Map<string, number>();
+  for (const term of normalize(filters.query).split(' ').filter(Boolean)) {
+    terms.set(term, (terms.get(term) ?? 0) + 1);
+  }
   return entries.filter(stadium => {
-    const text = normalize([stadium.name, stadium.fullName, stadium.city, stadium.locality, stadium.team, ...stadium.aliases].join(' '));
+    const words = normalize([stadium.name, stadium.fullName, stadium.city, stadium.locality, stadium.team, ...stadium.aliases].join(' ')).split(' ');
     return (!filters.city || stadium.city === filters.city)
       && (!filters.team || stadium.team === filters.team)
       && (!filters.status || stadium.status === filters.status)
-      && terms.every(term => text.includes(term));
+      && [...terms].every(([term, repetitions]) => words.filter(word => word.includes(term)).length >= repetitions);
   });
 }
 

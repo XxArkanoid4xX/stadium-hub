@@ -145,9 +145,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .ocean { position: absolute; top: 53%; left: 13%; color: #89a2ba; font-size: 10px; text-transform: uppercase; letter-spacing: .17em; pointer-events: none; }
 .map-credit { position: absolute; right: 9px; bottom: 7px; font-size: 10px; color: #b2bfc9; }
 .map-credit:hover { text-decoration: underline; }
-.map-pin { display: flex; gap: 9px; align-items: center; position: absolute; transform: translate(-8px, -50%); z-index: 0; padding: 4px 5px 4px 0; min-height: 38px; border: 0; color: #eef3fa; background: none; white-space: nowrap; }
-.map-pin.left { flex-direction: row-reverse; transform: translate(calc(-100% + 8px), -50%); padding: 4px 0 4px 5px; }
+.map-pin { display: flex; gap: 9px; align-items: center; position: absolute; transform: translate(calc(-8px + var(--pin-offset, 0px)), -50%); z-index: 0; padding: 4px 5px 4px 0; min-height: 38px; border: 0; color: #eef3fa; background: none; white-space: nowrap; }
+.map-pin.left { flex-direction: row-reverse; transform: translate(calc(-100% + 8px - var(--pin-offset, 0px)), -50%); padding: 4px 0 4px 5px; }
 .map-pin i { margin: 0 2px; width: 12px; height: 12px; flex: 0 0 12px; border: 2px solid #e5c898; background: #172330; border-radius: 50%; box-shadow: 0 0 0 4px #0c131c79; }
+.map-pin[data-offset="true"] { --pin-offset: 18px; }
+.map-pin[data-offset="true"] i { position: relative; }
+.map-pin[data-offset="true"] i::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - .5px);
+  right: 100%;
+  width: 14px;
+  height: 1px;
+  background: #d0b384;
+  pointer-events: none;
+}
+.map-pin.left[data-offset="true"] i::before { right: auto; left: 100%; }
 .map-pin span { padding: 4px 7px; color: #e9eef4; background: #131d2af5; border: 1px solid #425263; border-radius: 5px; font-weight: 650; font-size: 11px; }
 .map-pin:hover, .map-pin[aria-pressed="true"] { z-index: 1; }
 .map-pin:hover span, .map-pin[aria-pressed="true"] span { color: #211a10; border-color: var(--gold); background: var(--gold); }

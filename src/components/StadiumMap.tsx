@@ -18,6 +18,8 @@ function project(longitude: number, latitude: number) {
   return { x: (longitude - west) / (east - west), y: (north - latitude) / (north - south) };
 }
 
+const markers = cities.map(location => ({ location, point: project(location.longitude, location.latitude) }));
+
 function Geography() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -79,10 +81,11 @@ export function StadiumMap() {
         <Geography/>
         <span className="compass" aria-hidden="true"><Compass size={23} strokeWidth={1.25}/><b>N</b></span>
         <span className="ocean" aria-hidden="true">Océano<br/>Pacífico</span>
-        {cities.map((location, index) => {
-          const point = project(location.longitude, location.latitude);
+        {markers.map(({ location, point }, index) => {
+          const offset = markers.some(other => other.location !== location
+            && Math.hypot(other.point.x - point.x, other.point.y - point.y) < .045);
           return <button key={location.name} className={'map-pin ' + (index % 2 === 0 ? 'right' : 'left')}
-            type="button" style={{ left: (point.x * 100) + '%', top: (point.y * 100) + '%' }}
+            type="button" data-offset={offset} style={{ left: (point.x * 100) + '%', top: (point.y * 100) + '%' }}
             aria-pressed={location.name === city.name} onClick={() => { setCity(location); setSelected(location.venues.find(venue => venue.featured) ?? location.venues[0]); }}>
             <i aria-hidden="true"/><span>{location.name}</span>
           </button>;

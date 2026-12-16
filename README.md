@@ -4,7 +4,7 @@ Portal de experiencias digitales dedicadas a estadios chilenos. Reúne una colec
 
 ## Inventario
 
-Las seis experiencias listadas respondieron HTTP 200 durante la auditoría del 15 de diciembre de 2026. Los nombres de publicación y sus configuraciones se contrastaron con GitHub, Vercel y las carpetas de los proyectos. Los seis visores están construidos con React, TypeScript, Three.js y Vite. Antofagasta y Calama incluyen SunCalc y Temporal para sus simulaciones.
+El catálogo reúne diez experiencias en nueve ciudades. Los alias de producción se contrastaron con Vercel y los repositorios de cada proyecto. Los visores están construidos con React, TypeScript, Three.js y Vite. Antofagasta y Calama incluyen SunCalc y Temporal para sus simulaciones.
 
 | Recinto | Ciudad | Equipo asociado | Producción | Código |
 | --- | --- | --- | --- | --- |
@@ -14,6 +14,10 @@ Las seis experiencias listadas respondieron HTTP 200 durante la auditoría del 1
 | Estadio Carlos Dittborn | Arica | San Marcos de Arica | [Visor](https://estadio-carlos-dittborn.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-carlos-dittborn) |
 | Estadio Municipal Zorros del Desierto | Calama | Cobreloa | [Visor](https://zorros-del-desierto.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/zorros-del-desierto) |
 | Estadio Regional Calvo y Bascuñán, AFTA | Antofagasta | Deportes Antofagasta | [Visor](https://estadios-ebon.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadios) |
+| Estadio El Cobre Codelco Salvador | El Salvador | Cobresal | [Visor](https://estadio-el-cobre-cobresal.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-el-cobre-cobresal) |
+| Estadio Luis Valenzuela Hermosilla | Copiapó | Deportes Copiapó | [Visor](https://estadio-luis-valenzuela-hermosilla.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-luis-valenzuela-hermosilla) |
+| Estadio La Portada | La Serena | Deportes La Serena | [Visor](https://la-portada-3d.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-la-portada-deportes-la-serena) |
+| Estadio Francisco Sánchez Rumoroso | Coquimbo | Coquimbo Unido | [Visor](https://sanchez-rumoroso-3d.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-francisco-sanchez-rumoroso-coquimbo-unido) |
 
 ## Desarrollo
 
@@ -37,6 +41,7 @@ Añade el registro a [src/data/stadiums.ts](src/data/stadiums.ts) y coloca su ca
 
 ## Imágenes y cartografía
 
-- Las fichas usan capturas recortadas de las experiencias de la colección, convertidas a WebP. Monumental, Nacional, Iquique y Arica provienen de las sesiones de verificación de sus despliegues. Las de Calama y Antofagasta provienen de sus pruebas de navegador.
+- Las fichas usan capturas recortadas de las experiencias de la colección, convertidas a WebP. Monumental, Nacional, Iquique y Arica provienen de las sesiones de verificación de sus despliegues. Las de Calama y Antofagasta provienen de sus pruebas de navegador. El Cobre, Copiapó, La Portada y Sánchez Rumoroso se capturaron directamente de sus visores públicos.
 - Portada de Abbagliati, redimensionada y convertida a WebP bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Panorámica del Estadio Nacional, Chile–Uruguay, Copa América 2015](https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_del_Estadio_Nacional,_Partido_Chile_-_Uruguay,_Copa_Am%C3%A9rica_Chile_2015.jpg).
-- Contornos adaptados de [Natural Earth 1:50m, versión 5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson), en el dominio público. Los marcadores son orientativos y agrupan cada ciudad. [Términos de Natural Earth](https://www.naturalearthdata.com/about/).
+- Contornos adaptados de [Natural Earth 1:50m, versión 5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson), en el dominio público. Los marcadores son orientativos y agrupan cada ciudad. Los botones de ciudades muy próximas se separan con líneas hacia sus posiciones en el mapa. [Términos de Natural Earth](https://www.naturalearthdata.com/about/).
+- Ubicaciones usadas para las incorporaciones. [El Cobre](https://commons.wikimedia.org/wiki/Category:Estadio_El_Cobre) · [Luis Valenzuela Hermosilla](https://mapcarta.com/es/W157427529) · [La Portada](https://mapcarta.com/es/W91098324) · [Sánchez Rumoroso](https://mapcarta.com/W225503724).

@@ -5,7 +5,7 @@ import { stadiums } from '../src/data/stadiums.ts';
 
 test('El inventario cuenta experiencias y ciudades sin duplicar Santiago', () => {
   const published = Object.fromEntries(stadiums.filter(stadium => stadium.status === 'live' && stadium.productionUrl).map(stadium => [stadium.id, stadium.productionUrl]));
-  for (const id of ['monumental', 'nacional', 'iquique', 'arica', 'calama', 'antofagasta']) assert.ok(published[id]);
+  for (const id of ['monumental', 'nacional', 'iquique', 'arica', 'calama', 'antofagasta', 'el-cobre', 'copiapo', 'la-portada', 'coquimbo']) assert.ok(published[id]);
   assert.equal(getStats(stadiums).total, stadiums.length);
   assert.equal(getStats(stadiums).available, Object.keys(published).length);
   assert.equal(getStats(stadiums).cities, locations(stadiums).length);
@@ -14,7 +14,7 @@ test('El inventario cuenta experiencias y ciudades sin duplicar Santiago', () =>
 });
 
 test('El buscador acepta la denominación completa, nombres sin tildes, equipos y AFTA', () => {
-  for (const [query, id] of [['CALVO Y BASCUNAN', 'antofagasta'], ['afta', 'antofagasta'], ['JULIO MARTINEZ', 'nacional'], ['  colo colo  ', 'monumental'], ['ramon estay', 'iquique']]) {
+  for (const [query, id] of [['CALVO Y BASCUNAN', 'antofagasta'], ['afta', 'antofagasta'], ['JULIO MARTINEZ', 'nacional'], ['  colo colo  ', 'monumental'], ['ramon estay', 'iquique'], ['codelco salvador', 'el-cobre'], ['leon de atacama', 'copiapo'], ['papayeros', 'la-portada'], ['coloso del llano', 'coquimbo']]) {
     assert.deepEqual(filterStadiums(stadiums, { ...allFilters, query }).map(stadium => stadium.id), [id]);
   }
 });
@@ -33,4 +33,5 @@ test('El marcador de Santiago incluye las dos experiencias', () => {
   assert.ok(santiago?.venues.some(stadium => stadium.id === 'monumental'));
   assert.ok(santiago?.venues.some(stadium => stadium.id === 'nacional'));
   assert.ok(locations(stadiums).find(city => city.name === 'Arica'));
+  assert.deepEqual(locations(stadiums).filter(city => ['La Serena', 'Coquimbo'].includes(city.name)).map(city => city.venues[0].id), ['la-portada', 'coquimbo']);
 });
