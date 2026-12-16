@@ -103,12 +103,6 @@ export const photoCredits: Readonly<Partial<Record<string, StadiumPhoto>>> = {
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
   },
-  "san-felipe": {
-    artist: "Manxuc",
-    source: "https://commons.wikimedia.org/wiki/File:Estadio_Municipal_de_San_Felipe.JPG",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-  },
   "santa-laura": {
     artist: "Carlos yo",
     source: "https://commons.wikimedia.org/wiki/File:Estadio_Santa_Laura,_Independencia,_Santiago_20230723.jpg",

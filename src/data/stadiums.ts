@@ -118,5 +118,13 @@ export const stadiums: readonly Stadium[] = [
     previewImage: '/estadios/coquimbo.webp', status: 'live', technologies: base, featured: false,
     latitude: -29.96523, longitude: -71.33832, aliases: ['Coloso del Llano', 'El Pirata'],
   },
+  {
+    id: 'san-felipe', name: 'Estadio Municipal de San Felipe', fullName: 'Estadio Municipal de San Felipe',
+    city: 'San Felipe', locality: 'San Felipe', team: 'Unión San Felipe',
+    description: 'Elige una localidad en el Municipal de avenida Maipú y compara la vista desde sus tribunas y galerías.',
+    productionUrl: 'https://estadio-municipal-san-felipe.vercel.app/',
+    previewImage: '/estadios/san-felipe.webp', status: 'live', technologies: base, featured: false,
+    latitude: -32.74694, longitude: -70.73, aliases: ['Aconcagua', 'Javier Muñoz Delgado'],
+  },
   ...pendingStadiums,
 ];
