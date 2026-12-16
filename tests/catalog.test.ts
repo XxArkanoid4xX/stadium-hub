@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { allFilters, filterStadiums, getStats, locations } from '../src/data/catalog.ts';
 import { stadiums } from '../src/data/stadiums.ts';
+import { createMapLayout } from '../src/data/mapLayout.ts';
 
 test('El inventario cuenta experiencias y ciudades sin duplicar Santiago', () => {
   const published = Object.fromEntries(stadiums.filter(stadium => stadium.status === 'live' && stadium.productionUrl).map(stadium => [stadium.id, stadium.productionUrl]));
@@ -18,8 +19,8 @@ test('El inventario cuenta experiencias y ciudades sin duplicar Santiago', () =>
   assert.equal(new Set(Object.values(published)).size, Object.keys(published).length);
 });
 
-test('El buscador acepta la denominación completa, nombres sin tildes, equipos y AFTA', () => {
-  for (const [query, id] of [['CALVO Y BASCUNAN', 'antofagasta'], ['afta', 'antofagasta'], ['JULIO MARTINEZ', 'nacional'], ['  colo colo  ', 'monumental'], ['ramon estay', 'iquique'], ['codelco salvador', 'el-cobre'], ['leon de atacama', 'copiapo'], ['papayeros', 'la-portada'], ['coloso del llano', 'coquimbo']]) {
+test('El buscador acepta la denominación oficial, nombres sin tildes y equipos', () => {
+  for (const [query, id] of [['ESTADIO REGIONAL CALVO Y BASCUNAN', 'antofagasta'], ['calvo y bascunan', 'antofagasta'], ['JULIO MARTINEZ', 'nacional'], ['  colo colo  ', 'monumental'], ['ramon estay', 'iquique'], ['codelco salvador', 'el-cobre'], ['leon de atacama', 'copiapo'], ['papayeros', 'la-portada'], ['coloso del llano', 'coquimbo']]) {
     assert.deepEqual(filterStadiums(stadiums, { ...allFilters, query }).map(stadium => stadium.id), [id]);
   }
 });
@@ -36,6 +37,40 @@ test('El marcador de Santiago agrupa dos visores y cuatro estadios pendientes', 
   assert.deepEqual(santiago?.venues.map(stadium => stadium.id), ['monumental', 'nacional', 'la-florida', 'la-cisterna', 'claro-arena', 'santa-laura']);
   assert.ok(locations(stadiums).find(city => city.name === 'Arica'));
   assert.deepEqual(locations(stadiums).filter(city => ['La Serena', 'Coquimbo'].includes(city.name)).map(city => city.venues[0].id), ['la-portada', 'coquimbo']);
+});
+
+test('El mapa conserva las coordenadas y separa las etiquetas de la zona central por lado', () => {
+  const cities = locations(stadiums);
+  const expectedSide = {
+    'La Calera': 'left', 'Limache': 'left', 'Quillota': 'left', 'Valparaíso': 'left', 'Viña del Mar': 'left',
+    'San Felipe': 'right', 'Santiago': 'right', 'Recoleta': 'right', 'San Bernardo': 'right',
+  };
+
+  for (const width of [282, 720, 805]) {
+    const { markers, project } = createMapLayout(cities, { width, height: 810 });
+    assert.equal(markers.length, cities.length);
+    assert.deepEqual(markers.map(marker => marker.location.name), cities.map(city => city.name));
+    assert.deepEqual([...markers].sort((a, b) => a.label.y - b.label.y).map(marker => marker.location.name),
+      cities.map(city => city.name));
+    for (const city of cities) {
+      const marker = markers.find(item => item.location.name === city.name);
+      assert.ok(marker);
+      assert.deepEqual(marker.point, project(city.longitude, city.latitude));
+    }
+
+    for (const [city, side] of Object.entries(expectedSide)) {
+      assert.equal(markers.find(marker => marker.location.name === city)?.side, side, city);
+    }
+
+    for (const side of ['left', 'right']) {
+      const lane = markers.filter(marker => marker.side === side);
+      assert.ok(lane[0].label.y >= 34);
+      assert.ok(lane.at(-1)!.label.y <= 776);
+      for (const [index, marker] of lane.entries()) {
+        if (index > 0) assert.ok(marker.label.y - lane[index - 1].label.y >= 47.99);
+      }
+    }
+  }
 });
 
 test('Las fichas pendientes corresponden a los 21 recintos y carecen de URL de visor', () => {

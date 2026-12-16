@@ -26,7 +26,7 @@ function StadiumCard({ stadium }: { stadium: Stadium }) {
       <Status stadium={stadium}/>
     </div>
     <div className="card-body">
-      <p className="city-label"><MapPin size={14} aria-hidden="true"/> {stadium.city}{stadium.locality !== stadium.city ? ' · ' + stadium.locality : ''}{stadium.projectLabel ? ' · ' + stadium.projectLabel : ''}</p>
+      <p className="city-label"><MapPin size={14} aria-hidden="true"/> {stadium.city}{stadium.locality !== stadium.city ? ' · ' + stadium.locality : ''}</p>
       <h3 title={stadium.fullName}>{stadium.name}</h3>
       {stadium.team && <p className="team">{stadium.team}</p>}
       {stadium.description && <p className="description">{stadium.description}</p>}

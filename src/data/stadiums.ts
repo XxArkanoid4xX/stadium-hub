@@ -19,7 +19,6 @@ export interface Stadium {
   id: string;
   name: string;
   fullName: string;
-  projectLabel?: string;
   city: string;
   locality: string;
   team: string;
@@ -80,12 +79,12 @@ export const stadiums: readonly Stadium[] = [
     latitude: -22.46028, longitude: -68.92056, aliases: ['Estadio Municipal de Calama'],
   },
   {
-    id: 'antofagasta', name: 'Calvo y Bascuñán', fullName: 'Estadio Regional Calvo y Bascuñán', projectLabel: 'AFTA',
+    id: 'antofagasta', name: 'Estadio Regional Calvo y Bascuñán', fullName: 'Estadio Regional Calvo y Bascuñán',
     city: 'Antofagasta', locality: 'Antofagasta', team: 'Deportes Antofagasta',
-    description: 'Explora el estadio regional, compara perspectivas y consulta cómo cambia la luz en tu tribuna.',
+    description: 'Compara perspectivas desde las tribunas y consulta cómo cambia la luz en tu ubicación.',
     productionUrl: 'https://estadios-ebon.vercel.app/',
     previewImage: '/estadios/antofagasta.webp', status: 'live', technologies: solar, featured: false,
-    latitude: -23.67014, longitude: -70.40460, aliases: ['AFTA', 'Estadio Regional 3D', 'Los Pumas'],
+    latitude: -23.67014, longitude: -70.40460, aliases: ['Estadio Regional 3D', 'Los Pumas'],
   },
   {
     id: 'el-cobre', name: 'Estadio El Cobre', fullName: 'Estadio El Cobre Codelco Salvador',

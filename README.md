@@ -13,7 +13,7 @@ El catálogo reúne 31 estadios. Diez tienen un visor publicado y 21 figuran com
 | Estadio Tierra de Campeones Ramón Estay Saavedra | Iquique | Deportes Iquique | [Visor](https://estadio-tierra-de-campeones.vercel.app/) |
 | Estadio Carlos Dittborn | Arica | San Marcos de Arica | [Visor](https://estadio-carlos-dittborn.vercel.app/) |
 | Estadio Municipal Zorros del Desierto | Calama | Cobreloa | [Visor](https://zorros-del-desierto.vercel.app/) |
-| Estadio Regional Calvo y Bascuñán, AFTA | Antofagasta | Deportes Antofagasta | [Visor](https://estadios-ebon.vercel.app/) |
+| Estadio Regional Calvo y Bascuñán | Antofagasta | Deportes Antofagasta | [Visor](https://estadios-ebon.vercel.app/) |
 | Estadio El Cobre Codelco Salvador | El Salvador | Cobresal | [Visor](https://estadio-el-cobre-cobresal.vercel.app/) |
 | Estadio Luis Valenzuela Hermosilla | Copiapó | Deportes Copiapó | [Visor](https://estadio-luis-valenzuela-hermosilla.vercel.app/) |
 | Estadio La Portada | La Serena | Deportes La Serena | [Visor](https://la-portada-3d.vercel.app/) |
@@ -39,7 +39,7 @@ Con la compilación en ejecución, usa `npx playwright install chromium` y `npm 
 
 Añade los recintos pendientes a [src/data/pendingStadiums.ts](src/data/pendingStadiums.ts). Incluye nombre, ciudad y coordenadas del recinto. Los registros pendientes tienen su propia tarjeta y una ficha en el mapa. Al publicar una experiencia, mueve su registro a [src/data/stadiums.ts](src/data/stadiums.ts) con el estado `live`, su URL de producción y una captura optimizada en `public/estadios/`.
 
-Las cifras y los filtros se calculan desde el catálogo. Cada marcador agrupa los recintos de una ciudad. El mapa conecta la etiqueta de la ciudad seleccionada con su punto orientativo. Las pruebas de navegador verifican los enlaces de los visores publicados.
+Las cifras y los filtros se calculan desde el catálogo. Cada marcador agrupa los recintos de una ciudad. El mapa conserva las coordenadas de las ciudades y separa sus etiquetas hacia ambos lados. Una línea une la etiqueta seleccionada con su punto geográfico. Las pruebas de navegador verifican los enlaces de los visores publicados.
 
 ## Imágenes y cartografía
 

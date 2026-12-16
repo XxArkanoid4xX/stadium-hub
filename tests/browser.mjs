@@ -23,6 +23,7 @@ async function ready(context) {
   const subtitle = page.locator('#inicio').getByText('Exploración interactiva de estadios chilenos.', { exact: true });
   await subtitle.waitFor();
   assert.equal(await page.title(), 'STADIUM HUB');
+  assert.doesNotMatch(await page.locator('body').innerText(), /\bAFTA\b/i);
   assert.equal(await page.locator('a[href*="github.com"], .code-link').count(), 0);
   assert.equal(await page.getByRole('button', { name: /GitHub/i }).count(), 0);
   const stats = page.getByRole('region', { name: 'Estadísticas de la colección' });
@@ -40,6 +41,34 @@ async function evidenceFor(page, file) {
 
 async function noOverflow(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+}
+
+async function verifyMapLayout(page) {
+  const board = page.locator('.map-canvas');
+  await board.locator('.map-pin').first().waitFor();
+  const { count, issues } = await board.evaluate(async element => {
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const bounds = element.getBoundingClientRect();
+    const buttons = Array.from(element.querySelectorAll('.map-pin'), node => ({
+      name: node.textContent,
+      box: node.getBoundingClientRect(),
+    }));
+    const issues = [];
+    for (const [index, { name, box }] of buttons.entries()) {
+      if (box.left < bounds.left + 1 || box.right > bounds.right - 1
+        || box.top < bounds.top + 1 || box.bottom > bounds.bottom - 1) {
+        issues.push('Fuera del mapa · ' + name);
+      }
+      for (const other of buttons.slice(index + 1)) {
+        const horizontal = Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left);
+        const vertical = Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top);
+        if (horizontal > .5 && vertical > .5) issues.push(name + ' / ' + other.name);
+      }
+    }
+    return { count: buttons.length, issues };
+  });
+  assert.equal(count, locations(stadiums).length);
+  assert.deepEqual(issues, [], 'Etiquetas en ' + page.viewportSize().width + ' píxeles');
 }
 
 try {
@@ -82,7 +111,8 @@ try {
   const search = page.getByRole('searchbox', { name: 'Buscar' });
   await search.fill('bascunan');
   assert.equal(await page.locator('.stadium-card').count(), 1);
-  await cards.getByText('Antofagasta · AFTA', { exact: true }).waitFor();
+  await cards.locator('.city-label').getByText('Antofagasta', { exact: true }).waitFor();
+  await cards.getByRole('heading', { name: 'Estadio Regional Calvo y Bascuñán', exact: true }).waitFor();
   await search.fill('colo colo');
   assert.equal(await page.locator('.stadium-card').count(), 1);
   await cards.getByRole('heading', { name: 'Estadio Monumental', exact: true }).waitFor();
@@ -100,6 +130,7 @@ try {
   assert.equal(await page.locator('.stadium-card').count(), total);
 
   const atlas = page.locator('#mapa');
+  await verifyMapLayout(page);
   const marker = name => atlas.getByRole('group', { name: 'Marcadores de ciudades en Chile' }).getByRole('button', { name, exact: true });
   assert.equal(await atlas.locator('.map-pin').count(), new Set(stadiums.map(stadium => stadium.city)).size);
   for (const { name, venues } of locations(stadiums)) {
@@ -126,16 +157,24 @@ try {
   assert.equal(await atlas.locator('.map-venue').getByRole('link').count(), 0);
   await atlas.getByRole('button', { name: 'Estadio Monumental', exact: true }).press('Enter');
   await atlas.getByRole('heading', { name: 'Estadio Monumental' }).waitFor();
+  await page.mouse.move(2, 2);
   await page.evaluate(() => window.scrollTo(0, 0));
   await evidenceFor(page, 'escritorio');
-  if (evidence) await atlas.locator('.atlas-panel').screenshot({ path: evidence + '/mapa-escritorio.png' });
+  if (evidence) await atlas.locator('.atlas-panel').screenshot({ path: evidence + '/mapa-escritorio.png', style: '.site-header { opacity: 0 !important; }' });
+
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await verifyMapLayout(page);
+  await atlas.getByRole('heading', { name: 'Estadio Monumental', exact: true }).waitFor();
 
   const tablet = await browser.newContext({ ...devices['iPad (gen 7)'], reducedMotion: 'reduce' });
-  await noOverflow(await ready(tablet));
+  const tabletPage = await ready(tablet);
+  await noOverflow(tabletPage);
+  await verifyMapLayout(tabletPage);
 
   const phone = await browser.newContext({ ...devices['iPhone 13'], reducedMotion: 'reduce' });
   const mobile = await ready(phone);
   await noOverflow(mobile);
+  await verifyMapLayout(mobile);
   await mobile.getByRole('button', { name: 'Abrir menú' }).tap();
   await mobile.getByRole('navigation').getByRole('link', { name: 'Mapa' }).tap();
   assert.ok(mobile.url().endsWith('#mapa'));
@@ -143,10 +182,17 @@ try {
   await mobile.locator('#mapa').getByRole('button', { name: 'Arica', exact: true }).tap();
   await mobile.locator('#mapa').getByRole('heading', { name: 'Estadio Carlos Dittborn' }).waitFor();
   const map = mobile.locator('#mapa');
-  for (const [city, stadium] of [['Coquimbo', 'Francisco Sánchez Rumoroso'], ['La Serena', 'Estadio La Portada'], ['Coquimbo', 'Francisco Sánchez Rumoroso']]) {
+  for (const [city, stadium] of [['Coquimbo', 'Francisco Sánchez Rumoroso'], ['La Serena', 'Estadio La Portada'], ['Antofagasta', 'Estadio Regional Calvo y Bascuñán']]) {
     await map.getByRole('button', { name: city, exact: true }).tap();
     await map.getByRole('heading', { name: stadium, exact: true }).waitFor();
   }
+  for (const city of ['La Calera', 'San Felipe', 'Limache', 'Quillota', 'Valparaíso', 'Viña del Mar', 'Santiago', 'Recoleta', 'San Bernardo']) {
+    const pin = map.getByRole('button', { name: city, exact: true });
+    await pin.tap();
+    assert.equal(await pin.getAttribute('aria-pressed'), 'true');
+  }
+  await map.getByRole('button', { name: 'Valparaíso', exact: true }).tap();
+
   const pendingFilter = mobile.getByRole('button', { name: 'Pendientes 21', exact: true });
   await pendingFilter.tap();
   assert.equal(await mobile.locator('.stadium-card').count(), 21);
@@ -161,9 +207,11 @@ try {
   }
   await mobile.evaluate(() => window.scrollTo(0, 0));
   await evidenceFor(mobile, 'movil');
-  if (evidence) await map.locator('.map-canvas').screenshot({ path: evidence + '/mapa-movil.png' });
+  if (evidence) await map.locator('.map-canvas').screenshot({ path: evidence + '/mapa-movil.png', style: '.site-header { opacity: 0 !important; }' });
+  await mobile.setViewportSize({ width: 320, height: 700 });
+  await verifyMapLayout(mobile);
   assert.deepEqual(errors, []);
-  console.log('Escritorio, tablet y teléfono: indicadores, 31 tarjetas, fotos, filtros, mapa, enlaces, navegación táctil, teclado y consola.');
+  console.log('Escritorio, notebook, tablet y móvil: nombre oficial, 31 tarjetas, fotos, filtros, mapa sin solapamientos, navegación y consola.');
 
   const results = await Promise.all(available.map(async stadium => {
     const response = await desktop.request.get(stadium.productionUrl, { timeout: 20000 });
