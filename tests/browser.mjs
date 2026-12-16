@@ -46,8 +46,17 @@ async function noOverflow(page) {
 async function verifyMapLayout(page) {
   const board = page.locator('.map-canvas');
   await board.locator('.map-pin').first().waitFor();
-  const { count, issues } = await board.evaluate(async element => {
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await page.waitForFunction(() => {
+    const map = document.querySelector('.map-canvas');
+    const canvas = map?.querySelector('canvas');
+    const firstPin = map?.querySelector('.map-pin');
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    return canvas && firstPin
+      && canvas.width === Math.round(map.clientWidth * density)
+      && canvas.height === Math.round(map.clientHeight * density)
+      && Math.abs(firstPin.offsetLeft - parseFloat(firstPin.style.left)) <= .5;
+  });
+  const { count, issues } = await board.evaluate(element => {
     const bounds = element.getBoundingClientRect();
     const buttons = Array.from(element.querySelectorAll('.map-pin'), node => ({
       name: node.textContent,
