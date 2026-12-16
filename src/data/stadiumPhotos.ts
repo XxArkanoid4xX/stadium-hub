@@ -97,12 +97,6 @@ export const photoCredits: Readonly<Partial<Record<string, StadiumPhoto>>> = {
     license: "CC BY-SA 2.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
   },
-  "nicolas-chahuan": {
-    artist: "Carlos Figueroa Rojas",
-    source: "https://commons.wikimedia.org/wiki/File:Estadio_Municipal_Nicol%C3%A1s_Chahu%C3%A1n_Nazar,_Deportes_Limache_v_Lautaro_de_Buin_20230827_21.jpg",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-  },
   "santa-laura": {
     artist: "Carlos yo",
     source: "https://commons.wikimedia.org/wiki/File:Estadio_Santa_Laura,_Independencia,_Santiago_20230723.jpg",

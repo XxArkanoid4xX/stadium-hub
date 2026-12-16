@@ -126,5 +126,13 @@ export const stadiums: readonly Stadium[] = [
     previewImage: '/estadios/san-felipe.webp', status: 'live', technologies: base, featured: false,
     latitude: -32.74694, longitude: -70.73, aliases: ['Aconcagua', 'Javier Muñoz Delgado'],
   },
+  {
+    id: 'nicolas-chahuan', name: 'Estadio Municipal Nicolás Chahuán Nazar', fullName: 'Estadio Municipal Nicolás Chahuán Nazar',
+    city: 'La Calera', locality: 'La Calera', team: 'Unión La Calera',
+    description: 'Explora las dos cubiertas curvas y compara la vista desde Andes, Pacífico y la Galería Sur.',
+    productionUrl: 'https://estadio-nicolas-chahuan-nazar.vercel.app/',
+    previewImage: '/estadios/nicolas-chahuan.webp', status: 'live', technologies: base, featured: false,
+    latitude: -32.78417, longitude: -71.19944, aliases: ['Nicolás Chahuán', 'El Chahuán'],
+  },
   ...pendingStadiums,
 ];

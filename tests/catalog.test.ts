@@ -6,13 +6,13 @@ import { createMapLayout } from '../src/data/mapLayout.ts';
 
 test('El inventario cuenta experiencias y ciudades sin duplicar Santiago', () => {
   const published = Object.fromEntries(stadiums.filter(stadium => stadium.status === 'live' && stadium.productionUrl).map(stadium => [stadium.id, stadium.productionUrl]));
-  for (const id of ['monumental', 'nacional', 'iquique', 'arica', 'calama', 'antofagasta', 'el-cobre', 'copiapo', 'la-portada', 'coquimbo', 'san-felipe']) assert.ok(published[id]);
+  for (const id of ['monumental', 'nacional', 'iquique', 'arica', 'calama', 'antofagasta', 'el-cobre', 'copiapo', 'la-portada', 'coquimbo', 'san-felipe', 'nicolas-chahuan']) assert.ok(published[id]);
   const stats = getStats(stadiums);
   assert.equal(stats.total, 31);
-  assert.equal(stats.available, 11);
-  assert.equal(stats.pending, 20);
+  assert.equal(stats.available, 12);
+  assert.equal(stats.pending, 19);
   assert.equal(stats.offline, 0);
-  assert.equal(Object.keys(published).length, 11);
+  assert.equal(Object.keys(published).length, 12);
   assert.equal(getStats(stadiums).cities, locations(stadiums).length);
   assert.equal(new Set(stadiums.map(stadium => stadium.id)).size, stadiums.length);
   assert.equal(new Set(stadiums.map(stadium => stadium.fullName)).size, stadiums.length);
@@ -20,7 +20,7 @@ test('El inventario cuenta experiencias y ciudades sin duplicar Santiago', () =>
 });
 
 test('El buscador acepta la denominación oficial, nombres sin tildes y equipos', () => {
-  for (const [query, id] of [['ESTADIO REGIONAL CALVO Y BASCUNAN', 'antofagasta'], ['calvo y bascunan', 'antofagasta'], ['JULIO MARTINEZ', 'nacional'], ['  colo colo  ', 'monumental'], ['ramon estay', 'iquique'], ['codelco salvador', 'el-cobre'], ['leon de atacama', 'copiapo'], ['papayeros', 'la-portada'], ['coloso del llano', 'coquimbo'], ['union san felipe', 'san-felipe']]) {
+  for (const [query, id] of [['ESTADIO REGIONAL CALVO Y BASCUNAN', 'antofagasta'], ['calvo y bascunan', 'antofagasta'], ['JULIO MARTINEZ', 'nacional'], ['  colo colo  ', 'monumental'], ['ramon estay', 'iquique'], ['codelco salvador', 'el-cobre'], ['leon de atacama', 'copiapo'], ['papayeros', 'la-portada'], ['coloso del llano', 'coquimbo'], ['union san felipe', 'san-felipe'], ['nicolas chahuan nazar', 'nicolas-chahuan']]) {
     assert.deepEqual(filterStadiums(stadiums, { ...allFilters, query }).map(stadium => stadium.id), [id]);
   }
 });
@@ -73,10 +73,10 @@ test('El mapa conserva las coordenadas y separa las etiquetas de la zona central
   }
 });
 
-test('Las fichas pendientes corresponden a los 20 recintos y carecen de URL de visor', () => {
+test('Las fichas pendientes corresponden a los 19 recintos y carecen de URL de visor', () => {
   const pending = filterStadiums(stadiums, { ...allFilters, status: 'pending' });
   assert.deepEqual(Object.fromEntries(pending.map(stadium => [stadium.id, stadium.city])), {
-    'nicolas-chahuan': 'La Calera', 'gustavo-ocaranza': 'Limache',
+    'gustavo-ocaranza': 'Limache',
     'lucio-farina': 'Quillota', 'elias-figueroa': 'Valparaíso', sausalito: 'Viña del Mar',
     'la-florida': 'Santiago', 'la-cisterna': 'Santiago', 'claro-arena': 'Santiago', 'santa-laura': 'Santiago',
     'leonel-sanchez': 'Recoleta', 'luis-navarro': 'San Bernardo', 'el-teniente': 'Rancagua',

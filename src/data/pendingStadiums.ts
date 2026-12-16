@@ -6,10 +6,6 @@ type PendingVenue = Pick<Stadium, 'id' | 'name' | 'city' | 'latitude' | 'longitu
 
 const pendingVenues: readonly PendingVenue[] = [
   {
-    id: 'nicolas-chahuan', name: 'Estadio Municipal Nicolás Chahuán Nazar', city: 'La Calera',
-    team: 'Unión La Calera', latitude: -32.78417, longitude: -71.19944, aliases: [],
-  },
-  {
     id: 'gustavo-ocaranza', name: 'Estadio Gustavo Ocaranza Zavala', city: 'Limache',
     team: 'Deportes Limache', latitude: -33.01222, longitude: -71.25756, aliases: [],
   },
