@@ -25,6 +25,11 @@ async function ready(context) {
   assert.equal(await page.title(), 'STADIUM HUB');
   assert.equal(await page.locator('a[href*="github.com"], .code-link').count(), 0);
   assert.equal(await page.getByRole('button', { name: /GitHub/i }).count(), 0);
+  const stats = page.getByRole('region', { name: 'Estadísticas de la colección' });
+  for (const [label, count] of [['Estadios en el catálogo', '31'], ['Estadios completados', '10'], ['Estadios pendientes', '21']]) {
+    const value = stats.locator('dl > div').filter({ has: page.getByText(label, { exact: true }) }).locator('dd');
+    assert.equal(await value.textContent(), count);
+  }
   await page.evaluate(() => document.fonts.ready);
   return page;
 }
@@ -53,11 +58,27 @@ try {
   const cards = page.locator('#estadios');
   for (const stadium of stadiums) {
     const card = cards.locator('.stadium-card').filter({ has: page.getByRole('heading', { name: stadium.name, exact: true }) });
+    assert.equal(await card.count(), 1);
+    assert.ok((await card.locator('.city-label').textContent()).trim().startsWith(stadium.city));
+    assert.equal(await card.locator('.status').getAttribute('data-status'), stadium.status);
     if (available.includes(stadium)) {
       assert.equal(await card.getByRole('link', { name: 'Explorar estadio · ' + stadium.name, exact: true }).getAttribute('href'), stadium.productionUrl);
+    } else {
+      await card.getByText('Pendiente', { exact: true }).waitFor();
+      assert.equal(await card.getByRole('link').count(), 0);
+      assert.equal(await card.getByRole('button').count(), 0);
     }
   }
 
+  assert.equal(await cards.locator('.card-image img').count(), 30);
+  await cards.getByText('Fotografía pendiente', { exact: true }).waitFor();
+  const statusFilters = cards.getByRole('group', { name: 'Estado del proyecto' });
+  for (const [status, count] of [['Completados 10', 10], ['Pendientes 21', 21], ['Todos 31', 31]]) {
+    const filter = statusFilters.getByRole('button', { name: status, exact: true });
+    await filter.click();
+    assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+    assert.equal(await cards.locator('.stadium-card').count(), count);
+  }
   const search = page.getByRole('searchbox', { name: 'Buscar' });
   await search.fill('bascunan');
   assert.equal(await page.locator('.stadium-card').count(), 1);
@@ -73,7 +94,7 @@ try {
   assert.equal(await page.locator('.stadium-card').count(), stadiums.filter(stadium => stadium.city === 'Santiago').length);
   await page.getByLabel('Equipo', { exact: true }).selectOption('Selección chilena');
   assert.equal(await page.locator('.stadium-card').count(), 1);
-  await page.getByLabel('Estado', { exact: true }).selectOption('planned');
+  await statusFilters.getByRole('button', { name: 'Pendientes 21' }).click();
   assert.equal(await page.locator('.stadium-card').count(), 0);
   await page.getByRole('button', { name: 'Mostrar todos' }).click();
   assert.equal(await page.locator('.stadium-card').count(), total);
@@ -86,13 +107,28 @@ try {
     await marker(name).click();
     assert.equal(await marker(name).getAttribute('aria-pressed'), 'true');
     await atlas.getByRole('heading', { name: stadium.name, exact: true }).waitFor();
-    assert.equal(await atlas.getByRole('link', { name: 'Explorar estadio · ' + stadium.name }).getAttribute('href'), stadium.productionUrl);
-    await atlas.getByRole('img').evaluate(image => image.decode());
+    if (stadium.productionUrl) {
+      assert.equal(await atlas.getByRole('link', { name: 'Explorar estadio · ' + stadium.name }).getAttribute('href'), stadium.productionUrl);
+    } else {
+      assert.equal(await atlas.locator('.map-venue').getByRole('link').count(), 0);
+    }
+    if (stadium.previewImage) {
+      await atlas.getByRole('img').evaluate(image => image.decode());
+    } else {
+      await atlas.getByText('Fotografía pendiente', { exact: true }).waitFor();
+    }
   }
+  await marker('Santiago').click();
+  const venues = atlas.getByRole('group', { name: 'Estadios en Santiago' });
+  assert.equal(await venues.getByRole('button').count(), 6);
+  await venues.getByRole('button', { name: 'Claro Arena', exact: true }).click();
+  await atlas.getByRole('heading', { name: 'Claro Arena', exact: true }).waitFor();
+  assert.equal(await atlas.locator('.map-venue').getByRole('link').count(), 0);
   await atlas.getByRole('button', { name: 'Estadio Monumental', exact: true }).press('Enter');
   await atlas.getByRole('heading', { name: 'Estadio Monumental' }).waitFor();
   await page.evaluate(() => window.scrollTo(0, 0));
   await evidenceFor(page, 'escritorio');
+  if (evidence) await atlas.locator('.atlas-panel').screenshot({ path: evidence + '/mapa-escritorio.png' });
 
   const tablet = await browser.newContext({ ...devices['iPad (gen 7)'], reducedMotion: 'reduce' });
   await noOverflow(await ready(tablet));
@@ -111,6 +147,11 @@ try {
     await map.getByRole('button', { name: city, exact: true }).tap();
     await map.getByRole('heading', { name: stadium, exact: true }).waitFor();
   }
+  const pendingFilter = mobile.getByRole('button', { name: 'Pendientes 21', exact: true });
+  await pendingFilter.tap();
+  assert.equal(await mobile.locator('.stadium-card').count(), 21);
+  assert.equal(await mobile.locator('.stadium-card a').count(), 0);
+  await mobile.getByRole('button', { name: 'Todos 31', exact: true }).tap();
   await mobile.getByLabel('Ciudad', { exact: true }).selectOption('Copiapó');
   assert.equal(await mobile.locator('.stadium-card').count(), 1);
   await mobile.getByRole('button', { name: 'Mostrar todos' }).tap();
@@ -120,8 +161,9 @@ try {
   }
   await mobile.evaluate(() => window.scrollTo(0, 0));
   await evidenceFor(mobile, 'movil');
+  if (evidence) await map.locator('.map-canvas').screenshot({ path: evidence + '/mapa-movil.png' });
   assert.deepEqual(errors, []);
-  console.log('Escritorio, tablet y teléfono: fotos, búsqueda, filtros, ciudades, enlaces, navegación táctil, teclado y consola.');
+  console.log('Escritorio, tablet y teléfono: indicadores, 31 tarjetas, fotos, filtros, mapa, enlaces, navegación táctil, teclado y consola.');
 
   const results = await Promise.all(available.map(async stadium => {
     const response = await desktop.request.get(stadium.productionUrl, { timeout: 20000 });

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowUpRight, Box, CircleCheck, MapPin, Menu, Timer, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Box, CircleCheck, Clock, MapPin, Menu, X } from 'lucide-react';
 import { Collection } from './components/Collection.tsx';
 import { StadiumMap } from './components/StadiumMap.tsx';
 import { getStats } from './data/catalog.ts';
@@ -48,9 +48,9 @@ function Hero() {
 function Statistics() {
   const stats = getStats(stadiums);
   const items = [
-    { number: stats.total, label: 'Estadios en la colección', Icon: Box },
-    { number: stats.available, label: 'Experiencias disponibles', Icon: CircleCheck },
-    { number: stats.development, label: 'Proyectos en desarrollo', Icon: Timer },
+    { number: stats.total, label: 'Estadios en el catálogo', Icon: Box },
+    { number: stats.available, label: 'Estadios completados', Icon: CircleCheck },
+    { number: stats.pending, label: 'Estadios pendientes', Icon: Clock },
     { number: stats.cities, label: 'Ciudades representadas', Icon: MapPin },
   ];
   return <section className="statistics" aria-label="Estadísticas de la colección">
@@ -67,7 +67,16 @@ function About() {
     </div>
     <div className="about-copy">
       <p>Stadium Hub reúne experiencias digitales dedicadas a la arquitectura de los estadios chilenos, sus equipos y las ciudades que los rodean.</p>
-      <p>Cada ficha abre el visor original del recinto. Allí puedes explorar el modelo y, según la experiencia, comparar tribunas y perspectivas desde distintas localidades.</p>
+      <p>Las fichas de los estadios completados abren su visor original. Allí puedes explorar el modelo y, según la experiencia, comparar tribunas y perspectivas desde distintas localidades.</p>
+      <details className="photo-credits">
+        <summary>Créditos de las fotografías del catálogo</summary>
+        <p>Fotografías recortadas y convertidas a WebP.</p>
+        <ul>
+          {stadiums.map(({ id, name, photo }) => photo && <li key={id}>
+            <a href={photo.source}>{name}</a> · {photo.artist} · {photo.licenseUrl ? <a href={photo.licenseUrl}>{photo.license}</a> : photo.license}
+          </li>)}
+        </ul>
+      </details>
       <p className="about-credits">Fotografía de portada de <a href={photoSource}>Abbagliati</a>, redimensionada de la original y publicada bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     </div>
   </section>;

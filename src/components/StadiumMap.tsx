@@ -3,7 +3,7 @@ import { Compass, MapPin } from 'lucide-react';
 import { locations } from '../data/catalog.ts';
 import countries from '../data/chile.json';
 import { stadiums } from '../data/stadiums.ts';
-import { StadiumLink, Status } from './Collection.tsx';
+import { StadiumLink, StadiumPreview, Status } from './Collection.tsx';
 
 const cities = locations(stadiums);
 const featured = stadiums.find(stadium => stadium.featured) ?? stadiums[0];
@@ -18,9 +18,31 @@ function project(longitude: number, latitude: number) {
   return { x: (longitude - west) / (east - west), y: (north - latitude) / (north - south) };
 }
 
-const markers = cities.map(location => ({ location, point: project(location.longitude, location.latitude) }));
+const markers = cities.map((location, index) => {
+  const point = project(location.longitude, location.latitude);
+  const side = index % 2 === 0 ? 'right' : 'left';
+  return { location, point, side, label: { x: side === 'right' ? .58 : .42, y: point.y } };
+});
+const markerTop = .055;
+const markerBottom = .945;
 
-function Geography() {
+// Separate labels on each side while leaving each location dot at its projected coordinates.
+for (const side of ['left', 'right']) {
+  const lane = markers.filter(marker => marker.side === side);
+  const spacing = Math.min(.068, (markerBottom - markerTop) / Math.max(1, lane.length - 1));
+  let previous = markerTop - spacing;
+  for (const marker of lane) {
+    marker.label.y = Math.max(marker.point.y, previous + spacing);
+    previous = marker.label.y;
+  }
+  let next = markerBottom + spacing;
+  for (const marker of [...lane].reverse()) {
+    marker.label.y = Math.min(marker.label.y, next - spacing);
+    next = marker.label.y;
+  }
+}
+
+function Geography({ activeCity }: { activeCity: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const element = canvas.current;
@@ -57,13 +79,35 @@ function Geography() {
         context.fill('evenodd');
         context.stroke();
       }
+
+      context.fillStyle = '#bfa47b';
+      for (const { point } of markers) {
+        context.beginPath();
+        context.arc(point.x * width, point.y * height, 2, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      const selected = markers.find(marker => marker.location.name === activeCity);
+      if (selected) {
+        const { point, label } = selected;
+        context.beginPath();
+        context.moveTo(point.x * width, point.y * height);
+        context.lineTo(label.x * width, label.y * height);
+        context.strokeStyle = '#ead2a6';
+        context.lineWidth = 1.5;
+        context.stroke();
+        context.beginPath();
+        context.arc(point.x * width, point.y * height, 3.5, 0, Math.PI * 2);
+        context.fillStyle = '#ead2a6';
+        context.fill();
+      }
     }
 
     draw();
     const observer = new ResizeObserver(draw);
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [activeCity]);
 
   return <canvas ref={canvas} aria-hidden="true"/>;
 }
@@ -74,22 +118,20 @@ export function StadiumMap() {
   return <section className="section atlas" id="mapa" aria-labelledby="map-title">
     <header className="section-head">
       <div><p className="section-label">El mapa</p><h2 id="map-title">Estadios en Chile</h2></div>
-      <p>Selecciona una ciudad para ver los recintos de la colección que puedes explorar allí.</p>
+      <p>Selecciona una ciudad para ubicarla en el mapa y consultar sus recintos.</p>
     </header>
     <div className="atlas-panel">
       <div className="map-canvas" role="group" aria-label="Marcadores de ciudades en Chile">
-        <Geography/>
+        <Geography activeCity={city.name}/>
         <span className="compass" aria-hidden="true"><Compass size={23} strokeWidth={1.25}/><b>N</b></span>
         <span className="ocean" aria-hidden="true">Océano<br/>Pacífico</span>
-        {markers.map(({ location, point }, index) => {
-          const offset = markers.some(other => other.location !== location
-            && Math.hypot(other.point.x - point.x, other.point.y - point.y) < .045);
-          return <button key={location.name} className={'map-pin ' + (index % 2 === 0 ? 'right' : 'left')}
-            type="button" data-offset={offset} style={{ left: (point.x * 100) + '%', top: (point.y * 100) + '%' }}
+        {markers.map(({ location, side, label }) =>
+          <button key={location.name} className={'map-pin ' + side}
+            type="button" style={{ left: (label.x * 100) + '%', top: (label.y * 100) + '%' }}
             aria-pressed={location.name === city.name} onClick={() => { setCity(location); setSelected(location.venues.find(venue => venue.featured) ?? location.venues[0]); }}>
             <i aria-hidden="true"/><span>{location.name}</span>
-          </button>;
-        })}
+          </button>
+        )}
         <a className="map-credit" href="https://www.naturalearthdata.com/about/">Natural Earth</a>
       </div>
       <div className="atlas-detail">
@@ -98,7 +140,7 @@ export function StadiumMap() {
           {city.venues.map(venue => <button key={venue.id} type="button" aria-pressed={selected.id === venue.id} onClick={() => setSelected(venue)}>{venue.name}</button>)}
         </div>}
         <div className="map-venue" aria-live="polite">
-          <img src={selected.previewImage} width="960" height="594" loading="lazy" alt={'Captura del modelo 3D · ' + selected.fullName}/>
+          <StadiumPreview stadium={selected}/>
           <Status stadium={selected}/>
           <h3>{selected.name}</h3>
           <p>{selected.team}</p>

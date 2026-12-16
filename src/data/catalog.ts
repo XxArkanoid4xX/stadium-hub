@@ -31,7 +31,8 @@ export function getStats(entries: readonly Stadium[]) {
   return {
     total: entries.length,
     available: entries.filter(stadium => stadium.status === 'live' && Boolean(stadium.productionUrl)).length,
-    development: entries.filter(stadium => stadium.status === 'planned').length,
+    pending: entries.filter(stadium => stadium.status === 'pending').length,
+    offline: entries.filter(stadium => stadium.status === 'offline').length,
     cities: new Set(entries.map(stadium => stadium.city)).size,
   };
 }

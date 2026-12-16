@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
-import { ArrowUpRight, ChevronDown, MapPin, Search, X } from 'lucide-react';
-import { allFilters, filterStadiums, type Filters } from '../data/catalog.ts';
+import { ArrowUpRight, ChevronDown, Goal, MapPin, Search, X } from 'lucide-react';
+import { allFilters, filterStadiums, getStats, type Filters } from '../data/catalog.ts';
 import { statusLabels, stadiums, type Stadium } from '../data/stadiums.ts';
 
 export function Status({ stadium }: { stadium: Stadium }) {
@@ -10,20 +10,26 @@ export function Status({ stadium }: { stadium: Stadium }) {
 export function StadiumLink({ stadium }: { stadium: Stadium }) {
   return stadium.status === 'live' && stadium.productionUrl
     ? <a className="visit" href={stadium.productionUrl} aria-label={'Explorar estadio · ' + stadium.name}>Explorar estadio <ArrowUpRight size={17} aria-hidden="true"/></a>
-    : <span className="visit-pending">{statusLabels[stadium.status]}</span>;
+    : <span className="visit-pending">{stadium.status === 'pending' ? 'Visor pendiente' : statusLabels[stadium.status]}</span>;
+}
+
+export function StadiumPreview({ stadium }: { stadium: Stadium }) {
+  return stadium.previewImage
+    ? <img src={stadium.previewImage} alt={(stadium.photo ? 'Fotografía de ' : 'Captura del modelo 3D · ') + stadium.fullName} width="960" height="594" loading="lazy" decoding="async"/>
+    : <div className="preview-fallback"><Goal size={42} strokeWidth={1.15} aria-hidden="true"/><span>Fotografía pendiente</span></div>;
 }
 
 function StadiumCard({ stadium }: { stadium: Stadium }) {
   return <article className="stadium-card">
     <div className="card-image">
-      <img src={stadium.previewImage} alt={'Captura del modelo 3D · ' + stadium.fullName} width="960" height="594" loading="lazy" decoding="async"/>
+      <StadiumPreview stadium={stadium}/>
       <Status stadium={stadium}/>
     </div>
     <div className="card-body">
       <p className="city-label"><MapPin size={14} aria-hidden="true"/> {stadium.city}{stadium.locality !== stadium.city ? ' · ' + stadium.locality : ''}{stadium.projectLabel ? ' · ' + stadium.projectLabel : ''}</p>
       <h3 title={stadium.fullName}>{stadium.name}</h3>
-      <p className="team">{stadium.team}</p>
-      <p className="description">{stadium.description}</p>
+      {stadium.team && <p className="team">{stadium.team}</p>}
+      {stadium.description && <p className="description">{stadium.description}</p>}
       <div className="card-actions">
         <StadiumLink stadium={stadium}/>
       </div>
@@ -33,7 +39,14 @@ function StadiumCard({ stadium }: { stadium: Stadium }) {
 
 const unique = (values: string[]) => [...new Set(values)].sort((a, b) => a.localeCompare(b, 'es-CL'));
 const cities = unique(stadiums.map(stadium => stadium.city));
-const teams = unique(stadiums.map(stadium => stadium.team));
+const teams = unique(stadiums.map(stadium => stadium.team).filter(Boolean));
+const stats = getStats(stadiums);
+const statusFilters: { value: Filters['status']; label: string; count: number }[] = [
+  { value: '', label: 'Todos', count: stats.total },
+  { value: 'live', label: 'Completados', count: stats.available },
+  { value: 'pending', label: 'Pendientes', count: stats.pending },
+  ...(stats.offline ? [{ value: 'offline' as const, label: 'Sin acceso', count: stats.offline }] : []),
+];
 
 function Options({ label, value, change, options }: {
   label: string;
@@ -62,8 +75,15 @@ export function Collection() {
   return <section className="section collection" id="estadios" tabIndex={-1} aria-labelledby="catalog-title">
     <header className="section-head">
       <div><p className="section-label">La colección</p><h2 id="catalog-title">Explora los estadios</h2></div>
-      <p>Elige un recinto para recorrer sus tribunas y conocer la vista desde la cancha o una butaca.</p>
+      <p>Descubre los recintos de la colección y abre los visores disponibles para recorrer sus tribunas.</p>
     </header>
+
+    <div className="status-filters" role="group" aria-label="Estado del proyecto">
+      {statusFilters.map(({ value, label, count }) => <button key={value} type="button"
+        aria-pressed={filters.status === value} onClick={() => update('status', value)}>
+        {label} <span>{count}</span>
+      </button>)}
+    </div>
 
     <div className="filters" role="group" aria-label="Filtros de estadios">
       <label className="filter-search">
@@ -72,7 +92,6 @@ export function Collection() {
       </label>
       <Options label="Ciudad" value={filters.city} change={value => update('city', value)} options={[[ '', 'Todas las ciudades'], ...cities.map(city => [city, city] as const)]}/>
       <Options label="Equipo" value={filters.team} change={value => update('team', value)} options={[[ '', 'Todos los equipos'], ...teams.map(team => [team, team] as const)]}/>
-      <Options label="Estado" value={filters.status} change={value => update('status', value as Filters['status'])} options={[[ '', 'Todos los estados'], ...Object.entries(statusLabels)]}/>
     </div>
 
     <div className="result-tools">

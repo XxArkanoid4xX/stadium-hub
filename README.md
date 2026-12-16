@@ -4,7 +4,7 @@ Portal de experiencias digitales dedicadas a estadios chilenos. Reúne una colec
 
 ## Inventario
 
-El catálogo reúne diez experiencias en nueve ciudades. Los alias de producción se contrastaron con Vercel y los repositorios de cada proyecto. Los visores están construidos con React, TypeScript, Three.js y Vite. Antofagasta y Calama incluyen SunCalc y Temporal para sus simulaciones.
+El catálogo reúne 31 estadios. Diez tienen un visor publicado y 21 figuran como pendientes. Los alias de producción se contrastaron con Vercel y los repositorios de cada proyecto. Los visores están construidos con React, TypeScript, Three.js y Vite. Antofagasta y Calama incluyen SunCalc y Temporal para sus simulaciones.
 
 | Recinto | Ciudad | Equipo asociado | Producción |
 | --- | --- | --- | --- |
@@ -37,11 +37,15 @@ Con la compilación en ejecución, usa `npx playwright install chromium` y `npm 
 
 ## Añadir un estadio
 
-Añade el registro a [src/data/stadiums.ts](src/data/stadiums.ts) y coloca su captura optimizada en `public/estadios/`. Incluye una coordenada del recinto, ciudad, equipo, URL y estado. El catálogo, los filtros, los indicadores y el mapa se actualizan desde esa fuente. Un marcador agrupa los proyectos que comparten ciudad. El estado disponible requiere una URL de producción para habilitar el enlace. La comprobación HTTP en navegador informa de errores en los visores publicados.
+Añade los recintos pendientes a [src/data/pendingStadiums.ts](src/data/pendingStadiums.ts). Incluye nombre, ciudad y coordenadas del recinto. Los registros pendientes tienen su propia tarjeta y una ficha en el mapa. Al publicar una experiencia, mueve su registro a [src/data/stadiums.ts](src/data/stadiums.ts) con el estado `live`, su URL de producción y una captura optimizada en `public/estadios/`.
+
+Las cifras y los filtros se calculan desde el catálogo. Cada marcador agrupa los recintos de una ciudad. El mapa conecta la etiqueta de la ciudad seleccionada con su punto orientativo. Las pruebas de navegador verifican los enlaces de los visores publicados.
 
 ## Imágenes y cartografía
 
-- Las fichas usan capturas recortadas de las experiencias de la colección, convertidas a WebP. Calama, Antofagasta, Monumental, Nacional, El Cobre, Copiapó, La Portada y Sánchez Rumoroso se capturaron directamente de sus visores públicos. Las de Iquique y Arica provienen de las sesiones de verificación de sus despliegues.
+- Las fichas pendientes usan fotografías de Wikimedia Commons con licencias de reutilización verificadas, recortadas y convertidas a WebP. Las fuentes y las licencias individuales se registran en [src/data/stadiumPhotos.ts](src/data/stadiumPhotos.ts) y se muestran en los créditos del portal. La ficha del Estadio Municipal Joaquín Muñoz García incluye un indicador de fotografía pendiente.
+- Las fichas de visores publicados usan capturas recortadas de las experiencias de la colección, convertidas a WebP. Calama, Antofagasta, Monumental, Nacional, El Cobre, Copiapó, La Portada y Sánchez Rumoroso se capturaron directamente de sus visores públicos. Las de Iquique y Arica provienen de las sesiones de verificación de sus despliegues.
 - Portada de Abbagliati, redimensionada y convertida a WebP bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Panorámica del Estadio Nacional, Chile–Uruguay, Copa América 2015](https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_del_Estadio_Nacional,_Partido_Chile_-_Uruguay,_Copa_Am%C3%A9rica_Chile_2015.jpg).
-- Contornos adaptados de [Natural Earth 1:50m, versión 5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson), en el dominio público. Los marcadores son orientativos y agrupan cada ciudad. Los botones de ciudades muy próximas se separan con líneas hacia sus posiciones en el mapa. [Términos de Natural Earth](https://www.naturalearthdata.com/about/).
-- Ubicaciones usadas para las incorporaciones. [El Cobre](https://commons.wikimedia.org/wiki/Category:Estadio_El_Cobre) · [Luis Valenzuela Hermosilla](https://mapcarta.com/es/W157427529) · [La Portada](https://mapcarta.com/es/W91098324) · [Sánchez Rumoroso](https://mapcarta.com/W225503724).
+- Contornos adaptados de [Natural Earth 1:50m, versión 5.1.2](https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2/geojson), en el dominio público. Los marcadores son orientativos y agrupan cada ciudad. [Términos de Natural Earth](https://www.naturalearthdata.com/about/).
+- Referencias de nomenclatura de los nuevos recintos. [Catastro del Consejo para la Transparencia](https://www.consejotransparencia.cl/wp-content/uploads/fiscalizacion_dai/2025/04/Informe-FE-Estadios_v3_febrero2025.pdf#page=19) · [Gustavo Ocaranza, ANFP](https://www.anfp.cl/clubes/deportes-limache/) · [Claro Arena](https://claroarena.cl/claro-arena/) · [Iván Azócar Bernales, IND](https://ind.cl/noticias/ind-rinde-homenaje-a-un-idolo-fiscal-de-talca-ahora-se-llama-estadio-bicentenario-ivan-azocar-bernales/) · [Joaquín Muñoz García, Municipalidad de Santa Cruz](https://munisantacruz.cl/cuenta-publica-gestion-2025/).
+- Ubicaciones usadas para las incorporaciones anteriores. [El Cobre](https://commons.wikimedia.org/wiki/Category:Estadio_El_Cobre) · [Luis Valenzuela Hermosilla](https://mapcarta.com/es/W157427529) · [La Portada](https://mapcarta.com/es/W91098324) · [Sánchez Rumoroso](https://mapcarta.com/W225503724).

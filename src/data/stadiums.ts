@@ -1,10 +1,19 @@
+import { pendingStadiums } from './pendingStadiums.ts';
+
 export const statusLabels = {
   live: 'Disponible',
-  planned: 'En desarrollo',
+  pending: 'Pendiente',
   offline: 'Temporalmente sin acceso',
 } as const;
 
 export type StadiumStatus = keyof typeof statusLabels;
+
+export interface StadiumPhoto {
+  artist: string;
+  source: string;
+  license: string;
+  licenseUrl?: string;
+}
 
 export interface Stadium {
   id: string;
@@ -16,7 +25,8 @@ export interface Stadium {
   team: string;
   description: string;
   productionUrl: string | null;
-  previewImage: string;
+  previewImage: string | null;
+  photo?: StadiumPhoto;
   status: StadiumStatus;
   technologies: readonly string[];
   featured: boolean;
@@ -109,4 +119,5 @@ export const stadiums: readonly Stadium[] = [
     previewImage: '/estadios/coquimbo.webp', status: 'live', technologies: base, featured: false,
     latitude: -29.96523, longitude: -71.33832, aliases: ['Coloso del Llano', 'El Pirata'],
   },
+  ...pendingStadiums,
 ];
