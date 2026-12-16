@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { ArrowUpRight, ChevronDown, CodeXml, MapPin, Search, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, MapPin, Search, X } from 'lucide-react';
 import { allFilters, filterStadiums, type Filters } from '../data/catalog.ts';
 import { statusLabels, stadiums, type Stadium } from '../data/stadiums.ts';
 
@@ -26,7 +26,6 @@ function StadiumCard({ stadium }: { stadium: Stadium }) {
       <p className="description">{stadium.description}</p>
       <div className="card-actions">
         <StadiumLink stadium={stadium}/>
-        {stadium.githubUrl && <a className="code-link" href={stadium.githubUrl} aria-label={'Código en GitHub · ' + stadium.name} title="Repositorio en GitHub"><CodeXml size={18} aria-hidden="true"/></a>}
       </div>
     </div>
   </article>;

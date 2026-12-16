@@ -19,7 +19,12 @@ async function ready(context) {
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('response', response => { if (response.status() >= 400 && response.url().startsWith(target)) errors.push(response.url()); });
   assert.equal((await page.goto(target)).status(), 200);
-  await page.getByRole('heading', { name: 'Un país. Muchos estadios.' }).waitFor();
+  await page.getByRole('heading', { name: 'STADIUM HUB', exact: true, level: 1 }).waitFor();
+  const subtitle = page.locator('#inicio').getByText('Exploración interactiva de estadios chilenos.', { exact: true });
+  await subtitle.waitFor();
+  assert.equal(await page.title(), 'STADIUM HUB');
+  assert.equal(await page.locator('a[href*="github.com"], .code-link').count(), 0);
+  assert.equal(await page.getByRole('button', { name: /GitHub/i }).count(), 0);
   await page.evaluate(() => document.fonts.ready);
   return page;
 }
@@ -50,9 +55,6 @@ try {
     const card = cards.locator('.stadium-card').filter({ has: page.getByRole('heading', { name: stadium.name, exact: true }) });
     if (available.includes(stadium)) {
       assert.equal(await card.getByRole('link', { name: 'Explorar estadio · ' + stadium.name, exact: true }).getAttribute('href'), stadium.productionUrl);
-    }
-    if (stadium.githubUrl) {
-      assert.equal(await card.getByRole('link', { name: 'Código en GitHub · ' + stadium.name, exact: true }).getAttribute('href'), stadium.githubUrl);
     }
   }
 

@@ -67,8 +67,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .hero-content { max-width: 720px; animation: arrive .5s ease-out both; }
 @keyframes arrive { from { opacity: .65; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .section-label { color: var(--gold); font-size: 11px; line-height: 1.25; font-weight: 730; margin: 0 0 8px; letter-spacing: .18em; text-transform: uppercase; }
-.hero .section-label { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; }
-.hero .section-label span { display: inline-block; width: 22px; height: 1px; background: var(--gold); }
 .hero h1 { margin: 0; font: 700 clamp(64px, 8.5vw, 136px)/.83 var(--display); letter-spacing: -.032em; text-transform: uppercase; text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--gold); }
 .hero-intro { max-width: 430px; margin: 25px 0; color: #e1e4e9; font-size: clamp(14px, 1.18vw, 17px); }
@@ -132,8 +130,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .visit, .visit-pending { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; color: var(--gold-light); font-size: 13px; font-weight: 700; }
 .visit:hover { color: #fff0d2; text-decoration: underline; text-underline-offset: .2em; }
 .visit-pending { color: var(--muted); }
-.code-link { display: grid; place-items: center; min-width: 38px; min-height: 38px; background: #1b2734; border: 1px solid #334355; border-radius: 6px; color: #d4dde6; }
-.code-link:hover { border-color: var(--gold); color: var(--gold); }
 .no-results { display: grid; min-height: 259px; place-content: center; justify-items: center; padding: 22px; text-align: center; background: var(--panel-deep); border: 1px dashed #485362; border-radius: 8px; }
 .no-results > svg { color: var(--gold); margin-bottom: 10px; }
 .no-results p { color: var(--muted); margin: 8px 0 14px; }

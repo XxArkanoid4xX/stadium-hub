@@ -36,9 +36,8 @@ function Hero() {
     </div>
     <div className="shell hero-layout">
       <div className="hero-content">
-        <p className="section-label"><span/> Stadium Hub</p>
-        <h1 id="hero-title">Un país.<br/><em>Muchos estadios.</em></h1>
-        <p className="hero-intro">Un universo por explorar. Descubre los recintos del fútbol chileno y entra a sus experiencias interactivas en 3D.</p>
+        <h1 id="hero-title">STADIUM<br/>{' '}<em>HUB</em></h1>
+        <p className="hero-intro">Exploración interactiva de estadios chilenos.</p>
         <a className="button primary" href="#estadios">Explorar estadios <ArrowDown size={20} aria-hidden="true"/></a>
       </div>
       <a className="hero-credit" href={photoSource}>Estadio Nacional · Copa América 2015 <ArrowUpRight size={14} aria-hidden="true"/></a>

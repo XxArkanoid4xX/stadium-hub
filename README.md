@@ -6,18 +6,18 @@ Portal de experiencias digitales dedicadas a estadios chilenos. Reúne una colec
 
 El catálogo reúne diez experiencias en nueve ciudades. Los alias de producción se contrastaron con Vercel y los repositorios de cada proyecto. Los visores están construidos con React, TypeScript, Three.js y Vite. Antofagasta y Calama incluyen SunCalc y Temporal para sus simulaciones.
 
-| Recinto | Ciudad | Equipo asociado | Producción | Código |
-| --- | --- | --- | --- | --- |
-| Estadio Monumental David Arellano | Santiago, Macul | Colo-Colo | [Visor](https://estadio-monumental-psi.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-monumental) |
-| Estadio Nacional Julio Martínez Prádanos | Santiago, Ñuñoa | Selección chilena | [Visor](https://estadio-nacional.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-nacional) |
-| Estadio Tierra de Campeones Ramón Estay Saavedra | Iquique | Deportes Iquique | [Visor](https://estadio-tierra-de-campeones.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-tierra-de-campeones) |
-| Estadio Carlos Dittborn | Arica | San Marcos de Arica | [Visor](https://estadio-carlos-dittborn.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-carlos-dittborn) |
-| Estadio Municipal Zorros del Desierto | Calama | Cobreloa | [Visor](https://zorros-del-desierto.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/zorros-del-desierto) |
-| Estadio Regional Calvo y Bascuñán, AFTA | Antofagasta | Deportes Antofagasta | [Visor](https://estadios-ebon.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadios) |
-| Estadio El Cobre Codelco Salvador | El Salvador | Cobresal | [Visor](https://estadio-el-cobre-cobresal.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-el-cobre-cobresal) |
-| Estadio Luis Valenzuela Hermosilla | Copiapó | Deportes Copiapó | [Visor](https://estadio-luis-valenzuela-hermosilla.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-luis-valenzuela-hermosilla) |
-| Estadio La Portada | La Serena | Deportes La Serena | [Visor](https://la-portada-3d.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-la-portada-deportes-la-serena) |
-| Estadio Francisco Sánchez Rumoroso | Coquimbo | Coquimbo Unido | [Visor](https://sanchez-rumoroso-3d.vercel.app/) | [GitHub](https://github.com/XxArkanoid4xX/estadio-francisco-sanchez-rumoroso-coquimbo-unido) |
+| Recinto | Ciudad | Equipo asociado | Producción |
+| --- | --- | --- | --- |
+| Estadio Monumental David Arellano | Santiago, Macul | Colo-Colo | [Visor](https://estadio-monumental-psi.vercel.app/) |
+| Estadio Nacional Julio Martínez Prádanos | Santiago, Ñuñoa | Selección chilena | [Visor](https://estadio-nacional.vercel.app/) |
+| Estadio Tierra de Campeones Ramón Estay Saavedra | Iquique | Deportes Iquique | [Visor](https://estadio-tierra-de-campeones.vercel.app/) |
+| Estadio Carlos Dittborn | Arica | San Marcos de Arica | [Visor](https://estadio-carlos-dittborn.vercel.app/) |
+| Estadio Municipal Zorros del Desierto | Calama | Cobreloa | [Visor](https://zorros-del-desierto.vercel.app/) |
+| Estadio Regional Calvo y Bascuñán, AFTA | Antofagasta | Deportes Antofagasta | [Visor](https://estadios-ebon.vercel.app/) |
+| Estadio El Cobre Codelco Salvador | El Salvador | Cobresal | [Visor](https://estadio-el-cobre-cobresal.vercel.app/) |
+| Estadio Luis Valenzuela Hermosilla | Copiapó | Deportes Copiapó | [Visor](https://estadio-luis-valenzuela-hermosilla.vercel.app/) |
+| Estadio La Portada | La Serena | Deportes La Serena | [Visor](https://la-portada-3d.vercel.app/) |
+| Estadio Francisco Sánchez Rumoroso | Coquimbo | Coquimbo Unido | [Visor](https://sanchez-rumoroso-3d.vercel.app/) |
 
 ## Desarrollo
 
