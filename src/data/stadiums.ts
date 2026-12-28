@@ -134,5 +134,13 @@ export const stadiums: readonly Stadium[] = [
     previewImage: '/estadios/nicolas-chahuan.webp', status: 'live', technologies: base, featured: false,
     latitude: -32.78417, longitude: -71.19944, aliases: ['Nicolás Chahuán', 'El Chahuán'],
   },
+  {
+    id: 'gustavo-ocaranza', name: 'Estadio Gustavo Ocaranza Zavala', fullName: 'Estadio Gustavo Ocaranza Zavala',
+    city: 'Limache', locality: 'Limache Viejo', team: 'Deportes Limache',
+    description: 'Compara la vista desde la tribuna de Yungay y la galería de Yerbas Buenas. Consulta la sombra de la cubierta central a la hora del partido.',
+    productionUrl: 'https://estadio-gustavo-ocaranza.vercel.app/',
+    previewImage: '/estadios/limache-3d.webp', status: 'live', technologies: solar, featured: false,
+    latitude: -33.01222, longitude: -71.25756, aliases: ['Tomateros'],
+  },
   ...pendingStadiums,
 ];
