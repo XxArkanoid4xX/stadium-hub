@@ -142,5 +142,13 @@ export const stadiums: readonly Stadium[] = [
     previewImage: '/estadios/limache-3d.webp', status: 'live', technologies: solar, featured: false,
     latitude: -33.01222, longitude: -71.25756, aliases: ['Tomateros'],
   },
+  {
+    id: 'lucio-farina', name: 'Estadio Bicentenario Lucio Fariña Fernández', fullName: 'Estadio Bicentenario Lucio Fariña Fernández',
+    city: 'Quillota', locality: 'Quillota', team: 'San Luis de Quillota',
+    description: 'Compara la vista desde Bulnes, Pinto y la galería Arauco. Elige una hora de partido para ver dónde llega la sombra de la cubierta.',
+    productionUrl: 'https://estadio-lucio-farina-fernandez.vercel.app/',
+    previewImage: '/estadios/quillota-3d.webp', status: 'live', technologies: solar, featured: false,
+    latitude: -32.88760, longitude: -71.252, aliases: ['Municipal de Quillota', 'Canarios', 'Lucio Fariña Fernández'],
+  },
   ...pendingStadiums,
 ];

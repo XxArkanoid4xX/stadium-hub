@@ -6,10 +6,6 @@ type PendingVenue = Pick<Stadium, 'id' | 'name' | 'city' | 'latitude' | 'longitu
 
 const pendingVenues: readonly PendingVenue[] = [
   {
-    id: 'lucio-farina', name: 'Estadio Bicentenario Lucio Fariña Fernández', city: 'Quillota',
-    team: 'San Luis de Quillota', latitude: -32.88760, longitude: -71.252, aliases: ['Municipal de Quillota'],
-  },
-  {
     id: 'elias-figueroa', name: 'Estadio Elías Figueroa Brander', city: 'Valparaíso',
     team: 'Santiago Wanderers', latitude: -33.02228, longitude: -71.64, aliases: ['Estadio Playa Ancha'],
     description: 'El recinto de Playa Ancha.',

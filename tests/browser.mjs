@@ -27,7 +27,7 @@ async function ready(context) {
   assert.equal(await page.locator('a[href*="github.com"], .code-link').count(), 0);
   assert.equal(await page.getByRole('button', { name: /GitHub/i }).count(), 0);
   const stats = page.getByRole('region', { name: 'Estadísticas de la colección' });
-  for (const [label, count] of [['Estadios en el catálogo', '31'], ['Estadios completados', '13'], ['Estadios pendientes', '18']]) {
+  for (const [label, count] of [['Estadios en el catálogo', '31'], ['Estadios completados', '14'], ['Estadios pendientes', '17']]) {
     const value = stats.locator('dl > div').filter({ has: page.getByText(label, { exact: true }) }).locator('dd');
     assert.equal(await value.textContent(), count);
   }
@@ -111,7 +111,7 @@ try {
   assert.equal(await cards.locator('.card-image img').count(), 30);
   await cards.getByText('Fotografía pendiente', { exact: true }).waitFor();
   const statusFilters = cards.getByRole('group', { name: 'Estado del proyecto' });
-  for (const [status, count] of [['Completados 13', 13], ['Pendientes 18', 18], ['Todos 31', 31]]) {
+  for (const [status, count] of [['Completados 14', 14], ['Pendientes 17', 17], ['Todos 31', 31]]) {
     const filter = statusFilters.getByRole('button', { name: status, exact: true });
     await filter.click();
     assert.equal(await filter.getAttribute('aria-pressed'), 'true');
@@ -133,7 +133,7 @@ try {
   assert.equal(await page.locator('.stadium-card').count(), stadiums.filter(stadium => stadium.city === 'Santiago').length);
   await page.getByLabel('Equipo', { exact: true }).selectOption('Selección chilena');
   assert.equal(await page.locator('.stadium-card').count(), 1);
-  await statusFilters.getByRole('button', { name: 'Pendientes 18' }).click();
+  await statusFilters.getByRole('button', { name: 'Pendientes 17' }).click();
   assert.equal(await page.locator('.stadium-card').count(), 0);
   await page.getByRole('button', { name: 'Mostrar todos' }).click();
   assert.equal(await page.locator('.stadium-card').count(), total);
@@ -202,9 +202,9 @@ try {
   }
   await map.getByRole('button', { name: 'Valparaíso', exact: true }).tap();
 
-  const pendingFilter = mobile.getByRole('button', { name: 'Pendientes 18', exact: true });
+  const pendingFilter = mobile.getByRole('button', { name: 'Pendientes 17', exact: true });
   await pendingFilter.tap();
-  assert.equal(await mobile.locator('.stadium-card').count(), 18);
+  assert.equal(await mobile.locator('.stadium-card').count(), 17);
   assert.equal(await mobile.locator('.stadium-card a').count(), 0);
   await mobile.getByRole('button', { name: 'Todos 31', exact: true }).tap();
   await mobile.getByLabel('Ciudad', { exact: true }).selectOption('Copiapó');
